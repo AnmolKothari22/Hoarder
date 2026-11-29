@@ -4,6 +4,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Pong_Handler(c *gin.Context){
+func PongHandler(c *gin.Context){
 	c.JSON(http.StatusOK, gin.H{"user": "ponger scout", "status": "no value"})
 }

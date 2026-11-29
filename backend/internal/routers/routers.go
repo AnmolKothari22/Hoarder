@@ -9,7 +9,7 @@ func SetUpRouter() *gin.Engine {
 
 	router := gin.Default()
 
-	router.GET("/pong",handler.Pong_Handler)
+	router.GET("/pong",handler.PongHandler)
 	router.POST("/upload", handler.UploadHandler)
 	return router
 }
