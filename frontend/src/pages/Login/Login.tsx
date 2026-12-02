@@ -9,9 +9,22 @@ function Login() {
     e.preventDefault();
 
     console.log(username, password);
-
-    // Send credentials to backend
+    try{
+      const res = fetch("localhost:8080/login",{
+        method:"POST",
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body:JSON.stringify({username,password})
+      })
   }
+  catch (err) {
+      console.log(err instanceof Error ? err.message : 'An error occurred');
+  }
+    
+  }
+
+
   return (
     <>
     <div id="box" >

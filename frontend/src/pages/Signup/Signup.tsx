@@ -5,19 +5,30 @@ function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleLogin(e: React.FormEvent) {
+  function handleSignUp(e: React.ChangeEvent) {
     e.preventDefault();
 
     console.log(username, password);
-
-    // Send credentials to backend
+    try{
+      const res = fetch("localhost:8080/signup",{
+        method:"POST",
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body:JSON.stringify({username,password})
+      })
+  }
+  catch (err) {
+      console.log(err instanceof Error ? err.message : 'An error occurred during signup');
+  }
+    
   }
   return (
     <>
     <div id="box" >
        <h1 style={{ textAlign:"center"}}>Sign Up</h1>
 
-      <form onSubmit={handleLogin} id="form-box">
+      <form onSubmit={handleSignUp} id="form-box">
         <input
           type="text"
           placeholder="Username"

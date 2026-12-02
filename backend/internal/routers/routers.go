@@ -11,6 +11,8 @@ func SetUpRouter() *gin.Engine {
 
 	router.GET("/pong",handler.PongHandler)
 	router.POST("/upload", handler.UploadHandler)
+	router.POST("/login", handler.LoginHandler)
+	router.POST("/signup", handler.SignUpHandler)
 	return router
 }
 
