@@ -11,6 +11,7 @@ import (
 type UserRepository interface{
 	GetByUsername(ctx context.Context, Username string) (models.User, error)
 	GetByUserID(ctx context.Context , UserID string)(models.User, error)
+	CreateUser(ctx context.Context, u *models.User)
 }
 
 
@@ -43,3 +44,13 @@ func (d *PostgressRepository) GetByUsername ( ctx context.Context,username strin
 	}
 	return u, nil
 }
+
+
+func (d *PostgressRepository) CreateUser(ctx context.Context, u *models.User) error {
+	const q = `INSERT INTO users (name, email) VALUES ($1, $2) RETURNING id`
+	if err := d.db.QueryRowContext(ctx, q, u.Username, u.Password).Scan(&u.UserID); err != nil {
+		return fmt.Errorf("postgres: create user: %w", err)
+	}
+	return nil
+}
+
