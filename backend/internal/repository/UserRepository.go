@@ -27,7 +27,7 @@ func (d *PostgressRepository) GetByUserID ( ctx context.Context,ID string)(model
 		return models.User{}, models.ErrNotFound
 	}
 	if err != nil {
-		return models.User{}, fmt.Errorf("postgres: get user %d: %w", ID, err)
+		return models.User{}, fmt.Errorf("postgres: get user %s: %w", ID, err)
 	}
 	return u, nil
 }
@@ -40,7 +40,7 @@ func (d *PostgressRepository) GetByUsername ( ctx context.Context,username strin
 		return models.User{}, models.ErrNotFound
 	}
 	if err != nil {
-		return models.User{}, fmt.Errorf("postgres: get user %d: %w", username, err)
+		return models.User{}, fmt.Errorf("postgres: get user %s: %w", username, err)
 	}
 	return u, nil
 }
@@ -49,7 +49,7 @@ func (d *PostgressRepository) GetByUsername ( ctx context.Context,username strin
 func (d *PostgressRepository) CreateUser(ctx context.Context, u *models.User) error {
 	const q = `INSERT INTO users (name, email) VALUES ($1, $2) RETURNING id`
 	if err := d.db.QueryRowContext(ctx, q, u.Username, u.Password).Scan(&u.UserID); err != nil {
-		return fmt.Errorf("postgres: create user: %w", err)
+		return fmt.Errorf("postgres: create user: %s", err)
 	}
 	return nil
 }
