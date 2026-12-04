@@ -5,7 +5,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func LoginHandler(c *gin.Context){
+func (h *UserHandler)LoginHandler(c *gin.Context){
 
 
 }

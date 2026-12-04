@@ -8,7 +8,7 @@ import (
 	
 )
 
-func UploadHandler(c *gin.Context){
+func (h *UserHandler)UploadHandler(c *gin.Context){
 	c.Request.Body = http.MaxBytesReader(c.Writer,c.Request.Body,1<<20)
 
 	//extract headers

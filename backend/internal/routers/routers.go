@@ -39,9 +39,9 @@ func SetUpRouter(db *sql.DB) *gin.Engine {
     // Initialize handler
     userHandler := handler.NewUserHandler(userRepo)
 
-	router.GET("/pong",handler.PongHandler)
-	router.POST("/upload", handler.UploadHandler)
-	router.POST("/login", handler.LoginHandler)
+	router.GET("/pong",userHandler.PongHandler)
+	router.POST("/upload", userHandler.UploadHandler)
+	router.POST("/login", userHandler.LoginHandler)
 	router.POST("/signup", userHandler.SignUpHandler)
 	return router
 }
