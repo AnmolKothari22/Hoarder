@@ -1,28 +1,41 @@
+import { useNavigate } from "react-router";
 import "./Signup.css"
 import { useState } from "react";
 
 function Signup() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [Username, setUsername] = useState("");
+  const [Password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  function handleSignUp(e: React.ChangeEvent) {
+  async function handleSignUp(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    console.log(username, password);
+    console.log(Username, Password);
     try{
-      const res = fetch("localhost:8080/signup",{
+      const res = await fetch("http://localhost:8080/signup",{
         method:"POST",
         headers: {
           'Content-Type': 'application/json',
         },
-        body:JSON.stringify({username,password})
+        body:JSON.stringify({Username,Password})
       })
+
+      if (res.ok) {
+        //++++++++ Save authentication token
+
+        // Redirect to home page
+        navigate("/", { replace: true });
+      }
+      else{
+        console.log("Signup failed");
+      }
+    }
+    catch (err) {
+        console.log(err instanceof Error ? err.message : 'An error occurred during signup');
+    }
+
   }
-  catch (err) {
-      console.log(err instanceof Error ? err.message : 'An error occurred during signup');
-  }
-    
-  }
+
   return (
     <>
     <div id="box" >
@@ -32,14 +45,14 @@ function Signup() {
         <input
           type="text"
           placeholder="Username"
-          value={username}
+          value={Username}
           onChange={(e) => setUsername(e.target.value)}
         />
 
         <input
-          type="password"
+          type="Password"
           placeholder="Password"
-          value={password}
+          value={Password}
           onChange={(e) => setPassword(e.target.value)}
         />
 

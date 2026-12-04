@@ -4,17 +4,21 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/AnmolKothari22/Hoarder/internal/models"
+	//"github.com/AnmolKothari22/Hoarder/internal/repository"
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
 )
 
 type SignupContent struct {
-	Username    string `json:"username" binding:"required,username"`
-	Password 	string `json:"password" binding:"required,min=8,max=72"`
+    Username string `json:"Username" binding:"required"`
+    Password string `json:"Password" binding:"required"`
 }
 
 
-func SignUpHandler(c *gin.Context){
+func (h *UserHandler)SignUpHandler(c *gin.Context){
+	
+	//input contract
 	var input SignupContent
 
 	// 1. Bind and validate incoming JSON
@@ -28,7 +32,21 @@ func SignUpHandler(c *gin.Context){
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to process password"})
 		return
 	}
-	fmt.Println(hashedPassword)
 
 
+	u := models.User{ //creating user
+	Password: string(hashedPassword),
+	Username: input.Username,
+	}
+	print(string(hashedPassword),input.Username)
+
+	err=h.repo.CreateUser(c,&u) // creating user using postgress
+	if(err!=nil){
+		fmt.Println("ERROR==================",err)
+		print("+++++++error----------------",&err)
+		c.Status((http.StatusNoContent))
+		return
+	}
+	c.Status(http.StatusOK)
+	
 }

@@ -11,12 +11,18 @@ import (
 type UserRepository interface{
 	GetByUsername(ctx context.Context, Username string) (models.User, error)
 	GetByUserID(ctx context.Context , UserID string)(models.User, error)
-	CreateUser(ctx context.Context, u *models.User)
+	CreateUser(ctx context.Context, u *models.User)error
 }
 
 
 type PostgressRepository struct{
 	db *sql.DB
+}
+
+func NewPostgresRepository(db *sql.DB) *PostgressRepository {
+    return &PostgressRepository{
+        db: db,
+    }
 }
 
 func (d *PostgressRepository) GetByUserID ( ctx context.Context,ID string)(models.User,error) {
@@ -47,10 +53,29 @@ func (d *PostgressRepository) GetByUsername ( ctx context.Context,username strin
 
 
 func (d *PostgressRepository) CreateUser(ctx context.Context, u *models.User) error {
-	const q = `INSERT INTO users (name, email) VALUES ($1, $2) RETURNING id`
-	if err := d.db.QueryRowContext(ctx, q, u.Username, u.Password).Scan(&u.UserID); err != nil {
-		return fmt.Errorf("postgres: create user: %s", err)
+
+
+	if d == nil {
+		fmt.Print("nil repo")
+        return fmt.Errorf("repository is nil")
+    }
+
+    if d.db == nil {
+		fmt.Print("database not connected")
+        return fmt.Errorf("database connection is nil")
+    }
+
+    if u == nil {
+		fmt.Print("no user")
+        return fmt.Errorf("user is nil")
+    }
+
+	const q = `INSERT INTO users (Username,Password) VALUES ($1, $2) RETURNING userid`
+	if err :=  d.db.QueryRowContext(ctx, q, u.Username, u.Password).Scan(&u.UserID); err != nil {
+		fmt.Println("WHAT THE FUCK ",err)
+		return fmt.Errorf("postgres: create user: %w", err)
 	}
+	
 	return nil
 }
 
