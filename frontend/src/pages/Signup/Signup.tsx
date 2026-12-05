@@ -23,8 +23,8 @@ function Signup() {
       if (res.ok) {
         //++++++++ Save authentication token
 
-        // Redirect to home page
-        navigate("/", { replace: true });
+        // Redirect to login page
+        navigate("/login", { replace: true });
       }
       else{
         console.log("Signup failed");
