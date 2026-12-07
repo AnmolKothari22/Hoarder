@@ -79,3 +79,23 @@ func (d *PostgressRepository) CreateUser(ctx context.Context, u *models.User) er
 	return nil
 }
 
+func (d *PostgressRepository) VerifyUsernamePassword(ctx context.Context , Password string,Username string )(bool,error){
+	const q = "Select username , password from users where username = $1"
+	var u models.User
+	err := d.db.QueryRowContext(ctx, q, Username,Password).Scan( &u.Username,&u.Password)
+	
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, models.ErrNotFound
+	}
+
+	if err != nil {
+		return false, fmt.Errorf("postgres: get user %s: %w", Username, err)
+	}
+
+	if (u.Username==Username) && (u.Password==Password){
+		return true,nil
+	}else{
+		return false,nil
+	}
+
+}
