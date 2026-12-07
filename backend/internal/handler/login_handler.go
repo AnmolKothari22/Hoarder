@@ -2,11 +2,12 @@ package handler
 
 import (
 	//"fmt"
+	"fmt"
 	"net/http"
 	//"github.com/AnmolKothari22/Hoarder/internal/models"
 	//"github.com/AnmolKothari22/Hoarder/internal/repository"
 	"github.com/gin-gonic/gin"
-	"golang.org/x/crypto/bcrypt"
+	//"golang.org/x/crypto/bcrypt"
 )
 
 type LoginContent struct {
@@ -25,13 +26,7 @@ func (h *UserHandler)LoginHandler(c *gin.Context){
 		return
 	}
 
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(input.Password), bcrypt.DefaultCost)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to process password"})
-		return
-	}
-
-	UserExist,err:=h.repo.VerifyUsernamePassword(c,string(hashedPassword),input.Username)
+	UserExist,err:=h.repo.VerifyUsernamePassword(c,input.Password,input.Username)//whether user with following password and username exist
 
 	if err!=nil{ // no login
 		c.JSON(http.StatusInternalServerError, gin.H{
@@ -40,9 +35,9 @@ func (h *UserHandler)LoginHandler(c *gin.Context){
         })
         return
 	}
+	fmt.Println(UserExist)
 
-
-	if UserExist{ //login
+	if UserExist==true{ //login
 		SessionID := "test1"
 
 		  // Create cookie
@@ -55,7 +50,7 @@ func (h *UserHandler)LoginHandler(c *gin.Context){
         	true,         // Secure (HTTPS)
         	true,         // HttpOnly
     	)
-		
+
 		c.JSON(http.StatusOK, gin.H{
         "success": true,
         "message": "Login successful",

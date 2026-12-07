@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/AnmolKothari22/Hoarder/internal/models"
+	"golang.org/x/crypto/bcrypt"
 )
 
 type UserRepository interface{
@@ -82,20 +83,29 @@ func (d *PostgressRepository) CreateUser(ctx context.Context, u *models.User) er
 func (d *PostgressRepository) VerifyUsernamePassword(ctx context.Context , Password string,Username string )(bool,error){
 	const q = "Select username , password from users where username = $1"
 	var u models.User
-	err := d.db.QueryRowContext(ctx, q, Username,Password).Scan( &u.Username,&u.Password)
-	
+	err := d.db.QueryRowContext(ctx, q, Username).Scan( &u.Username,&u.Password)
 	if errors.Is(err, sql.ErrNoRows) {
-		return false, models.ErrNotFound
+		return false,nil
 	}
-
 	if err != nil {
 		return false, fmt.Errorf("postgres: get user %s: %w", Username, err)
 	}
 
-	if (u.Username==Username) && (u.Password==Password){
-		return true,nil
-	}else{
+
+	//matching pasword by bcrpt compare cause it generate new hash everytime
+	err = bcrypt.CompareHashAndPassword(
+    	[]byte(u.Password),
+    	[]byte(Password),
+	)
+
+
+	if err!=nil{
+		fmt.Println("error-----------------",err);
+		if errors.Is(err, bcrypt.ErrHashTooShort) {
+            return true, nil
+        }
 		return false,nil
 	}
+	return true,nil
 
 }

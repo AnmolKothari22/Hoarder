@@ -1,26 +1,39 @@
+import { useNavigate } from "react-router";
 import "./Login.css"
 import { useState } from "react";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  function handleLogin(e: React.FormEvent) {
+  async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     console.log(username, password);
     try{
-      const res = fetch("localhost:8080/login",{
+      const res =await fetch("http://localhost:8080/login",{
         method:"POST",
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: "include",
         body:JSON.stringify({username,password})
       })
-  }
-  catch (err) {
+      
+      if(res.ok){
+        console.log("okkk res received")
+        navigate("/", { replace: true });
+      }
+      else{
+        console.log("Login failed");
+      }
+    }
+
+    catch (err) {
       console.log(err instanceof Error ? err.message : 'An error occurred');
-  }
+    }
+
     
   }
 

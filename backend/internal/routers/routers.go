@@ -21,6 +21,7 @@ func configure_CORS(router *gin.Engine){
             "Content-Type",
             "Authorization",
         },
+		 AllowCredentials: true,
     }))
 }
 
