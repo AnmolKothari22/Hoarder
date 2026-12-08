@@ -20,7 +20,6 @@ function Login() {
         credentials: "include",
         body:JSON.stringify({username,password})
       })
-      
       if(res.ok){
         console.log("okkk res received")
         navigate("/", { replace: true });
