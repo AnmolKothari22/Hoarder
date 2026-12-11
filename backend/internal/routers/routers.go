@@ -3,7 +3,7 @@ package routers
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/AnmolKothari22/Hoarder/internal/handler"
-	"github.com/AnmolKothari22/Hoarder/internal/repository"
+	"github.com/AnmolKothari22/Hoarder/internal/repository/postgres"
 	"github.com/gin-contrib/cors"
 	"database/sql"
 )
