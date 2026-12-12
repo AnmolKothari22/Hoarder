@@ -1,13 +1,13 @@
 package middlewear
 
-
-import(
-	"github.com/gin-gonic/gin"
+import (
 	"net/http"
-
+    "github.com/AnmolKothari22/Hoarder/internal/repository/postgres"
+	//"github.com/AnmolKothari22/Hoarder/internal/repository"
+	"github.com/gin-gonic/gin"
 )
 
-func AuthMiddleware() gin.HandlerFunc {
+func AuthMiddleware(repo *repository.PostgressRepository) gin.HandlerFunc {
     return func(c *gin.Context) {
         sessionID, err := c.Cookie("sessionID")
 
@@ -21,7 +21,8 @@ func AuthMiddleware() gin.HandlerFunc {
         }
 
         // Check session in database
-        if sessionID != "abc123" {
+
+        if repo.VerifySessionID(c,[]byte(sessionID)){
             c.JSON(http.StatusUnauthorized, gin.H{
                 "success": false,
                 "message": "Invalid or expired session",
