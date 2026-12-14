@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/AnmolKothari22/Hoarder/internal/handler"
 	"github.com/AnmolKothari22/Hoarder/internal/repository/postgres"
+	"github.com/AnmolKothari22/Hoarder/internal/middleware"
 	"github.com/gin-contrib/cors"
 	"database/sql"
 )
@@ -41,7 +42,7 @@ func SetUpRouter(db *sql.DB) *gin.Engine {
     userHandler := handler.NewUserHandler(userRepo)
 
 	router.GET("/pong",userHandler.PongHandler)
-	router.POST("/upload", userHandler.UploadHandler)
+	router.POST("/upload", userHandler.UploadHandler,middlewear.AuthMiddleware(userRepo))
 	router.POST("/login", userHandler.LoginHandler)
 	router.POST("/signup", userHandler.SignUpHandler)
 	return router
