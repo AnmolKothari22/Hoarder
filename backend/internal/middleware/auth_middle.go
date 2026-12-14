@@ -10,7 +10,6 @@ import (
 func AuthMiddleware(repo *repository.PostgressRepository) gin.HandlerFunc {
     return func(c *gin.Context) {
         sessionID, err := c.Cookie("sessionID")
-
         if err != nil {
             c.JSON(http.StatusUnauthorized, gin.H{
                 "success": false,
@@ -21,8 +20,8 @@ func AuthMiddleware(repo *repository.PostgressRepository) gin.HandlerFunc {
         }
 
         // Check session in database
-
-        if repo.VerifySessionID(c,[]byte(sessionID)){
+        fl ,err :=repo.VerifySessionID(c,[]byte(sessionID))
+        if fl{
             c.JSON(http.StatusUnauthorized, gin.H{
                 "success": false,
                 "message": "Invalid or expired session",
