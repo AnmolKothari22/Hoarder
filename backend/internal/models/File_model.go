@@ -6,9 +6,10 @@ import (
 )
 
 type File struct{
-	FileID string
-	UserID string
-	Created_At time.Time
-	Deleted_At time.Time
-	file os.File
+	FileID 		string
+	FileName 	string
+	UserID 		string
+	CreatedAt 	time.Time
+	DeletedAt 	time.Time
+	file 		os.File
 }
