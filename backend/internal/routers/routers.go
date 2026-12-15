@@ -45,6 +45,7 @@ func SetUpRouter(db *sql.DB) *gin.Engine {
 	router.POST("/upload", userHandler.UploadHandler,middlewear.AuthMiddleware(userRepo))
 	router.POST("/login", userHandler.LoginHandler)
 	router.POST("/signup", userHandler.SignUpHandler)
+	router.POST("/Home", userHandler.HomeHandler)
 	return router
 }
 
