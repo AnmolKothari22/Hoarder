@@ -3,7 +3,7 @@ package handler
 import (
 	"fmt"
 	"net/http"
-
+	"github.com/google/uuid"
 	"github.com/gin-gonic/gin"
 )
 
@@ -15,7 +15,13 @@ func (h *UserHandler)HomeHandler(c *gin.Context){
 	if err!=nil{
 		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
 	}
-	username,err:=h.repo.GetByUserID(c,sessionID)
+
+	SessionID,err:=uuid.Parse(sessionID)
+	if err!=nil{
+		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
+	}
+
+	username,err:=h.repo.GetByUserID(c,SessionID)
 	if err!=nil{
 		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
 	}

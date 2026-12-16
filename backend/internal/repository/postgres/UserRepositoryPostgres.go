@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/AnmolKothari22/Hoarder/internal/models"
 	"golang.org/x/crypto/bcrypt"
+	"github.com/google/uuid"
 )
 
 type PostgressRepository struct{
@@ -19,7 +20,7 @@ func NewPostgresRepository(db *sql.DB) *PostgressRepository {
     }
 }
 
-func (d *PostgressRepository) GetByUserID( ctx context.Context,ID string)(models.User,error) {
+func (d *PostgressRepository) GetByUserID( ctx context.Context,ID uuid.UUID)(models.User,error) {
 	const q = "Select username from users where userID = $1"
 	var u models.User
 	err := d.db.QueryRowContext(ctx, q, ID).Scan( &u.UserID)

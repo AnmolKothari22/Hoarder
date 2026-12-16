@@ -2,9 +2,10 @@ package repository
 import (
 	"fmt"
 	"context"
+	"github.com/google/uuid"
 )
 
-func  (d *PostgressRepository) GetFilenamesByUserID(ctx context.Context, userID string) ([]string, error){
+func  (d *PostgressRepository) GetFilenamesByUserID(ctx context.Context, userID uuid.UUID) ([]string, error){
 
 	q := "SELECT Filename from files where userID = $1"
 
