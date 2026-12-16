@@ -1,10 +1,13 @@
 package models
 
-import "time"
+import (
+    "time"
+    "github.com/google/uuid"
+)
 
 type Session struct {
     TokenHash []byte
-    UserID    string
+    UserID    uuid.UUID
     CreatedAt time.Time
     ExpireAt  time.Time
 }

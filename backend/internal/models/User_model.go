@@ -1,10 +1,11 @@
 package models
 import(
 	"errors"
+	"github.com/google/uuid"
 )
 
 type User struct{
-	UserID string
+	UserID uuid.UUID
 	Username string
 	Password string
 }

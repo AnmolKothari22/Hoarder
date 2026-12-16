@@ -3,10 +3,11 @@ package models
 import (
 	"os"
 	"time"
+	"github.com/google/uuid"
 )
 
 type File struct{
-	FileID 		string
+	FileID 		uuid.UUID
 	FileName 	string
 	UserID 		string
 	CreatedAt 	time.Time
