@@ -3,5 +3,5 @@ CREATE TABLE IF NOT EXISTS Files (
     Filename   TEXT,
     UserID     TEXT NOT NULL REFERENCES users(UserID) ON DELETE CASCADE,
     CreatedAt  TIMESTAMPTZ NOT NULL DEFAULT now(),
-    DeletedAt  TIMESTAMPTZ NOT NULL
+    DeletedAt  TIMESTAMPTZ 
 );
