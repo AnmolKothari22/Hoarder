@@ -10,17 +10,18 @@ import (
 	"github.com/google/uuid"
 )
 
-type PostgressRepository struct{
+type UserRepositoryPostgres struct{
 	db *sql.DB
 }
 
-func NewPostgresRepository(db *sql.DB) *PostgressRepository {
-    return &PostgressRepository{
+func NewUserRepositoryPostgres(db *sql.DB) *UserRepositoryPostgres {
+    return &UserRepositoryPostgres{
         db: db,
     }
 }
 
-func (d *PostgressRepository) GetByUserID( ctx context.Context,ID uuid.UUID)(models.User,error) {
+
+func (d *UserRepositoryPostgres) GetByUserID( ctx context.Context,ID uuid.UUID)(models.User,error) {
 	const q = "Select username from users where userID = $1"
 	var u models.User
 	err := d.db.QueryRowContext(ctx, q, ID).Scan( &u.UserID)
@@ -33,7 +34,7 @@ func (d *PostgressRepository) GetByUserID( ctx context.Context,ID uuid.UUID)(mod
 	return u, nil
 }
 
-func (d *PostgressRepository) GetByUsername( ctx context.Context,username string)(models.User,error) {
+func (d *UserRepositoryPostgres) GetByUsername( ctx context.Context,username string)(models.User,error) {
 	const q = "Select username from users where username = $1"
 	var u models.User
 	err := d.db.QueryRowContext(ctx, q, username).Scan( &u.Username)
@@ -47,7 +48,7 @@ func (d *PostgressRepository) GetByUsername( ctx context.Context,username string
 }
 
 
-func (d *PostgressRepository) CreateUser(ctx context.Context, u *models.User) error {
+func (d *UserRepositoryPostgres) CreateUser(ctx context.Context, u *models.User) error {
 
 
 	if d == nil {
@@ -74,7 +75,7 @@ func (d *PostgressRepository) CreateUser(ctx context.Context, u *models.User) er
 	return nil
 }
 
-func (d *PostgressRepository) VerifyUsernamePassword(ctx context.Context , Password string,Username string )(bool,error){
+func (d *UserRepositoryPostgres) VerifyUsernamePassword(ctx context.Context , Password string,Username string )(bool,error){
 	const q = "Select username , password from users where username = $1"
 	var u models.User
 	err := d.db.QueryRowContext(ctx, q, Username).Scan( &u.Username,&u.Password)
