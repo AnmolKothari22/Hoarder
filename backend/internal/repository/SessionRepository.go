@@ -8,6 +8,6 @@ import (
 
 type SessionRepository interface{
 	GetSessionIDsByUserID(ctx context.Context, UserID uuid.UUID) ([]string, error)
-	VerifySessionID(ctx context.Context,TokenID []byte,Username string)(bool,error)
+	VerifySessionID(ctx context.Context,TokenID []byte)(bool,error)
 }
 
