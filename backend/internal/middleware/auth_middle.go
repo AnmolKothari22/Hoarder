@@ -7,7 +7,9 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func AuthMiddleware(repo *repository.PostgressRepository) gin.HandlerFunc {
+
+
+func AuthMiddleware(repo *postgresrepo.SessionRepositoryPostgres) gin.HandlerFunc {
     return func(c *gin.Context) {
         sessionID, err := c.Cookie("sessionID")
         if err != nil {
