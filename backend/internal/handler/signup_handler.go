@@ -1,14 +1,22 @@
 package handler
 
 import (
-	"fmt"
 	"net/http"
-
-	"github.com/AnmolKothari22/Hoarder/internal/models"
+	"github.com/AnmolKothari22/Hoarder/internal/service"
 	//"github.com/AnmolKothari22/Hoarder/internal/repository"
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
 )
+
+type SignUpHandler struct {
+    AuthService service.AuthService
+}
+
+func NewSignupHandler(AuthServ *service.AuthService) *SignUpHandler {
+    return &SignUpHandler{
+        AuthService: *AuthServ,
+    }
+}
 
 type SignupContent struct {
     Username string `json:"Username" binding:"required"`
@@ -16,7 +24,7 @@ type SignupContent struct {
 }
 
 
-func (h *UserHandler)SignUpHandler(c *gin.Context){
+func (h *SignUpHandler)SignUp(c *gin.Context){
 	
 	//input contract
 	var input SignupContent
@@ -33,20 +41,6 @@ func (h *UserHandler)SignUpHandler(c *gin.Context){
 		return
 	}
 
-
-	u := models.User{ //creating user
-	Password: string(hashedPassword),
-	Username: input.Username,
-	}
-	print(string(hashedPassword),input.Username)
-
-	err=h.repo.CreateUser(c,&u) // creating user using postgress
-	if(err!=nil){
-		fmt.Println("ERROR==================",err)
-		print("+++++++error----------------",&err)
-		c.Status((http.StatusNoContent))
-		return
-	}
-	c.Status(http.StatusOK)
+	h.AuthService.SignUp(c,string(hashedPassword),string(input.Username));
 	
 }

@@ -8,7 +8,17 @@ import (
 	
 )
 
-func (h *UserHandler)UploadHandler(c *gin.Context){
+type UploadHandler struct {
+    FileService service.FileService
+}
+
+func NewUploadHandler(FileServ *service.FileService) *UploadHandler {
+    return &UploadHandler{
+        FileService: *FileServ,
+    }
+}
+
+func (h *UploadHandler)Upload(c *gin.Context){
 	c.Request.Body = http.MaxBytesReader(c.Writer,c.Request.Body,1<<20)
 
 	//extract headers
@@ -41,5 +51,5 @@ func (h *UserHandler)UploadHandler(c *gin.Context){
     }
 
     //passing copying task to service
-	service.UploadService(uploadDir,c,&src,fileHeader)
+	h.FileService.UploadFile(uploadDir,c,&src,fileHeader)
 }

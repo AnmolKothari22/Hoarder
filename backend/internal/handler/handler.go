@@ -6,10 +6,10 @@ import (
 )
 
 type UserHandler struct {
-    repo *repository.PostgressRepository
+    repo *postgresrepo.UserRepositoryPostgres
 }
 
-func NewUserHandler(repo *repository.PostgressRepository) *UserHandler {
+func NewUserHandler(repo *postgresrepo.UserRepositoryPostgres) *UserHandler {
     return &UserHandler{
         repo: repo,
     }
