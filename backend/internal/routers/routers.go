@@ -1,13 +1,39 @@
 package routers
 
 import (
-	"github.com/gin-gonic/gin"
 	"github.com/AnmolKothari22/Hoarder/internal/handler"
-	"github.com/AnmolKothari22/Hoarder/internal/repository/postgres"
-	"github.com/AnmolKothari22/Hoarder/internal/middleware"
-	"github.com/gin-contrib/cors"
+	//"github.com/AnmolKothari22/Hoarder/internal/middleware"
+	"github.com/gin-gonic/gin"
+
+	//"github.com/AnmolKothari22/Hoarder/internal/repository/postgres"
+	//"github.com/AnmolKothari22/Hoarder/internal/middleware"
 	"database/sql"
+
+	"github.com/gin-contrib/cors"
 )
+
+
+type Handlers struct {
+    LoginHandler  handler.LoginHandler
+    SignUpHandler handler.SignUpHandler
+    HomeHandler   handler.HomeHandler
+    UploadHandler handler.UploadHandler
+}
+
+func NewHandler(LoginHandler  *handler.LoginHandler,SignUpHandler *handler.SignUpHandler,HomeHandler *handler.HomeHandler,UploadHandler *handler.UploadHandler) *Handlers {
+	
+	return &Handlers{
+        LoginHandler  : *LoginHandler,
+    	SignUpHandler : *SignUpHandler,
+    	HomeHandler   : *HomeHandler,
+    	UploadHandler : *UploadHandler,
+    }
+}
+
+
+type Middlewares struct {
+    Auth gin.HandlerFunc
+}
 
 func configure_CORS(router *gin.Engine){
 	router.Use(cors.New(cors.Config{
@@ -28,24 +54,23 @@ func configure_CORS(router *gin.Engine){
 
 
 
-func SetUpRouter(db *sql.DB) *gin.Engine {
+func SetUpRouter(db *sql.DB,handlers Handlers , middlewares Middlewares) *gin.Engine {
 
 	router := gin.Default()
 
 	// CORS configuration
 	configure_CORS(router)
 
-	 // Initialize repository
-    userRepo := repository.NewPostgresRepository(db)
+	//public routes 
+	//router.GET("/pong",userHandler.PongHandler)
+	router.POST("/login",handlers.LoginHandler.Login)
+	router.POST("/signup", handlers.SignUpHandler.SignUp)
 
-    // Initialize handler
-    userHandler := handler.NewUserHandler(userRepo)
-
-	router.GET("/pong",userHandler.PongHandler)
-	router.POST("/upload", userHandler.UploadHandler,middlewear.AuthMiddleware(userRepo))
-	router.POST("/login", userHandler.LoginHandler)
-	router.POST("/signup", userHandler.SignUpHandler)
-	router.POST("/Home", userHandler.HomeHandler)
+	//protected routes
+	protected:=router.Group("/user")
+	protected.Use(middlewares.Auth)
+	protected.POST("/Home", handlers.HomeHandler.Home)
+	protected.POST("/upload",handlers.UploadHandler.Upload)
 	return router
 }
 
