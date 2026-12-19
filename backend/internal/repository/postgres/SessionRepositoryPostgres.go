@@ -1,8 +1,9 @@
-package repository
+package postgresrepo
 
 import (
 	"context"
 	"database/sql"
+	"github.com/google/uuid"
 	"github.com/AnmolKothari22/Hoarder/internal/models"
 	//"github.com/google/uuid"
 )
@@ -31,4 +32,25 @@ func (d *SessionRepositoryPostgres) VerifySessionID(ctx context.Context,TokenID 
 	}
 	return false,nil
 	
+}
+
+func (d *SessionRepositoryPostgres) GetSessionIDsByUserID(ctx context.Context, UserID uuid.UUID) ([]string, error){
+	const q ="SELECT tokenhash from sessions where userid = $1"
+
+	rows,err := d.db.QueryContext(ctx,q,UserID)
+
+	rows.Close();
+	var array []string
+	if err!=nil{
+		return array , err
+	}
+
+	for rows.Next() {
+		var temp string
+		_ = rows.Scan(&temp)
+		array=append(array, temp)
+	}
+
+	return array , nil
+
 }
