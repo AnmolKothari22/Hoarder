@@ -66,7 +66,7 @@ func (d *UserRepositoryPostgres) CreateUser(ctx context.Context, u *models.User)
         return fmt.Errorf("user is nil")
     }
 
-	const q = `INSERT INTO users (Username,Password) VALUES ($1, $2) RETURNING userid`
+	const q = `INSERT INTO users (Username,PasswordHash) VALUES ($1, $2) RETURNING userid`
 	if err :=  d.db.QueryRowContext(ctx, q, u.Username, u.Password).Scan(&u.UserID); err != nil {
 		fmt.Println("WHAT THE FUCK ",err)
 		return fmt.Errorf("postgres: create user: %w", err)
@@ -76,7 +76,7 @@ func (d *UserRepositoryPostgres) CreateUser(ctx context.Context, u *models.User)
 }
 
 func (d *UserRepositoryPostgres) VerifyUsernamePassword(ctx context.Context , Password string,Username string )(bool,error){
-	const q = "Select username , password from users where username = $1"
+	const q = "Select username , passwordhash from users where username = $1"
 	var u models.User
 	err := d.db.QueryRowContext(ctx, q, Username).Scan( &u.Username,&u.Password)
 	if errors.Is(err, sql.ErrNoRows) {
