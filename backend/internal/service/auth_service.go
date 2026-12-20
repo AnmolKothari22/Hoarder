@@ -5,9 +5,16 @@ import(
 	"net/http"
 	"fmt"
 	"github.com/gin-gonic/gin"
+	"crypto/rand"
 	"github.com/AnmolKothari22/Hoarder/internal/repository"
 	"github.com/AnmolKothari22/Hoarder/internal/models"
 )
+
+func generate_rand_string()string{
+	r:=rand.Text()
+	return r
+
+}
 
 type AuthService struct {
     userRepo 	repository.UserRepository
@@ -37,7 +44,7 @@ func (a *AuthService) Login(c *gin.Context ,password , username string){
 	fmt.Println(UserExist)
 
 	if UserExist==true{ //login
-		SessionID := "test1"
+		SessionID := generate_rand_string()
 
 		  // Create cookie
     	c.SetCookie(
