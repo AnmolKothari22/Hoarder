@@ -27,10 +27,11 @@ function FileUpload() {
         formData.append("file", file);
         try {
             const response = await fetch(
-                "http://localhost:8080/upload",
+                "http://localhost:8080/user/upload",
                 {
                     method: "POST",
                     body: formData,
+                    credentials:"include"
                 }
             );
             if (!response.ok) {
