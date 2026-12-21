@@ -3,8 +3,10 @@ package postgresrepo
 import (
 	"context"
 	"database/sql"
-	"github.com/google/uuid"
+	"os"
+	"time"
 	"github.com/AnmolKothari22/Hoarder/internal/models"
+	"github.com/google/uuid"
 	//"github.com/google/uuid"
 )
 
@@ -53,4 +55,22 @@ func (d *SessionRepositoryPostgres) GetSessionIDsByUserID(ctx context.Context, U
 
 	return array , nil
 
+}
+
+func (d *SessionRepositoryPostgres)SetNewSession(ctx context.Context ,  UserID uuid.UUID ,  TokenHash []byte)error{
+	q:="INSERT INTO sessions(TokenHash,UserID,ExpireAt) Values($1,$2,$3)"
+
+	sessionExpiry, err := time.ParseDuration(os.Getenv("SESSION_EXPIRY"))
+	if err!=nil{
+		return err;
+	}
+	
+	ExpireAt:=time.Now().Add(sessionExpiry)
+
+	_,err = d.db.QueryContext(ctx ,q,TokenHash,UserID,ExpireAt)
+	if err !=nil{
+		return err
+	}
+	
+	return nil
 }
