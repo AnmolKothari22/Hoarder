@@ -35,9 +35,9 @@ func (d *UserRepositoryPostgres) GetByUserID( ctx context.Context,ID uuid.UUID)(
 }
 
 func (d *UserRepositoryPostgres) GetByUsername( ctx context.Context,username string)(models.User,error) {
-	const q = "Select username from users where username = $1"
+	const q = "Select username,userid from users where username = $1"
 	var u models.User
-	err := d.db.QueryRowContext(ctx, q, username).Scan( &u.Username)
+	err := d.db.QueryRowContext(ctx, q, username).Scan( &u.Username,&u.UserID)
 	if errors.Is(err, sql.ErrNoRows) {
 		return models.User{}, models.ErrNotFound
 	}
