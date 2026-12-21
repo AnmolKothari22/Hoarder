@@ -44,7 +44,18 @@ func (a *AuthService) Login(c *gin.Context ,password , username string){
 	fmt.Println(UserExist)
 
 	if UserExist==true{ //login
+
+		//extracting userid from username
+		User,_:=a.userRepo.GetByUsername(c,username)
+		userId:=User.UserID
+		fmt.Println(userId)
+
+		//generating random session id
 		SessionID := generate_rand_string()
+		SessionID_bytes := []byte(SessionID)
+
+		//setting new session
+		a.sessionRepo.SetNewSession(c,userId,SessionID_bytes)
 
 		  // Create cookie
     	c.SetCookie(
