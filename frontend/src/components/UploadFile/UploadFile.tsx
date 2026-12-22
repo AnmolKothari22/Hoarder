@@ -56,13 +56,13 @@ function FileUpload() {
         <div id="grandbox">
             <label htmlFor="file-upload" className="upload-box">
 
-              <p className="file-add">
+              <div className="file-add">
                 {!file && <><div style={ {fontSize:"108px", color:"rgb(119, 109, 103)"} }>+</div>
                   Click to select file
                   </>
                 }
                 {file && <span>{file.name}</span>}
-              </p>
+              </div>
 
                 
 
