@@ -1,11 +1,13 @@
 import { useNavigate } from "react-router";
 import "./Login.css"
 import { useState } from "react";
+import { useAuth } from "../../context/AuthContext";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  const { checkAuthentication } = useAuth();
 
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -22,6 +24,7 @@ function Login() {
       })
       if(res.ok){
         console.log("okkk res received")
+        await checkAuthentication();
         navigate("/", { replace: true });
       }
       else{
