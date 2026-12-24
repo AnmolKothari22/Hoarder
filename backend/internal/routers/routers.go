@@ -71,6 +71,7 @@ func SetUpRouter(db *sql.DB,handlers Handlers , middlewares Middlewares) *gin.En
 	protected.Use(middlewares.Auth)
 	protected.POST("/Home", handlers.HomeHandler.Home)
 	protected.POST("/upload",handlers.UploadHandler.Upload)
+	protected.GET("/me",handler.Me) // no abstraction
 	return router
 }
 
