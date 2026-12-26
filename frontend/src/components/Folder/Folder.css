@@ -1,0 +1,20 @@
+.folder {
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.folder img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background: transparent;
+}
+
+.folder span {
+  margin-top: 6px;
+  font-size: 14px;
+  color: white;
+}
