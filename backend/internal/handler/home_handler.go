@@ -3,9 +3,10 @@ package handler
 import (
 	"fmt"
 	"net/http"
+
 	"github.com/google/uuid"
-	"github.com/gin-gonic/gin"
 	"github.com/AnmolKothari22/Hoarder/internal/service"
+	"github.com/gin-gonic/gin"
 )
 
 type HomeHandler struct {
@@ -23,22 +24,35 @@ func NewHomeHandler(UserServ *service.UserService,FileServ *service.FileService)
 
 func (h *HomeHandler)Home(c *gin.Context){
 	sessionID,err :=c.Cookie("SessionID");
-
+	fmt.Println("request received from sessionid at homehandler:",sessionID)
 	if err!=nil{
+		//fmt.Println("stage1")
 		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
 	}
-
+	//sessionid from string to uuid
 	SessionID,err:=uuid.Parse(sessionID)
+
 	if err!=nil{
+		//fmt.Println("stage2")
+		c.AbortWithError(http.StatusUnauthorized,err)
+	}
+
+	// get user by session id!!!
+	user , err := h.UserService.GetUserBySessionID(c,SessionID)
+	if err!=nil{
+		//fmt.Println("stage3")
 		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
 	}
 
-	// get user by session id!!! to be fixed
-	username , err := h.UserService.GetUserByID(c,SessionID)
+	// get filenames for particular users
+	filenames , err := h.FileService.GetFilenameByUserID(c,user.UserID)
 
 	if err!=nil{
-		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
+		fmt.Println("stage4")
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 	}
-	fmt.Print(username)
+	fmt.Println("data to go :=== ",user,filenames)
 
+	c.JSON(http.StatusOK,gin.H{"user":user.Username,"filenames":filenames})
+	
 }
