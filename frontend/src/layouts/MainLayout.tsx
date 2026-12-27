@@ -1,6 +1,7 @@
 
 import { Outlet } from "react-router";
 import NavBar from "../components/NavBar/NavBar";
+import "./MainLayout.css"
 
 function MainLayout() {
 
@@ -13,7 +14,7 @@ function MainLayout() {
 
   return (
     <>
-
+      <h1>HoarderDB</h1>
       <NavBar
         title="My Website"
         menuItems={menuItems}
