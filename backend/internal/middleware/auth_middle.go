@@ -13,7 +13,7 @@ import (
 
 
 
-func AuthMiddleware(repo *postgresrepo.SessionRepositoryPostgres) gin.HandlerFunc {
+func AuthMiddleware(sessionRepo *postgresrepo.SessionRepositoryPostgres, userRepo *postgresrepo.UserRepositoryPostgres ) gin.HandlerFunc {
     return func(c *gin.Context) {
         sessionID, err := c.Cookie("SessionID")
         if err != nil {
@@ -38,7 +38,7 @@ func AuthMiddleware(repo *postgresrepo.SessionRepositoryPostgres) gin.HandlerFun
         }
 
         // Check session in database
-        valid, err := repo.VerifySessionID(c, SessionID)
+        valid, err := sessionRepo.VerifySessionID(c, SessionID)
         if err != nil || !valid {
              fmt.Println("error in middle 3")
             c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
@@ -46,6 +46,11 @@ func AuthMiddleware(repo *postgresrepo.SessionRepositoryPostgres) gin.HandlerFun
             })
             return
         }
+
+        //setting up userid as key value pair for whole request
+        user,err:=userRepo.GetUserBySessionID(c,SessionID);
+        c.Set("UserID",user.UserID)
+        c.Set("Username",user.Username)
 
         c.Next()
     }
