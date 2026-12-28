@@ -14,7 +14,7 @@ function MainLayout() {
 
   return (
     <>
-      <h1>HoarderDB</h1>
+      <h1 id="headBanner">HoarderDB</h1>
       <NavBar
         title="My Website"
         menuItems={menuItems}
