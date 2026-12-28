@@ -53,7 +53,7 @@ func main(){
     }
 
 	//setting up middleware
-	authMiddleware := middlewear.AuthMiddleware(sessionRepo)
+	authMiddleware := middlewear.AuthMiddleware(sessionRepo,userRepo)
 	// Group middleware
 	middlewares := routers.Middlewares{
     	Auth: authMiddleware,
