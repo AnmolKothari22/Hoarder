@@ -49,8 +49,13 @@ func AuthMiddleware(sessionRepo *postgresrepo.SessionRepositoryPostgres, userRep
 
         //setting up userid as key value pair for whole request
         user,err:=userRepo.GetUserBySessionID(c,SessionID);
+        if err!=nil{
+            c.AbortWithError(http.StatusInternalServerError,err)
+        }
         c.Set("UserID",user.UserID)
         c.Set("Username",user.Username)
+        fmt.Println("global name and id set",user.UserID,user.Username)
+
 
         c.Next()
     }
